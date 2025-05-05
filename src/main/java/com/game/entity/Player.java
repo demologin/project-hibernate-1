@@ -1,23 +1,37 @@
 package com.game.entity;
-
+import javax.persistence.*;
 import java.util.Date;
-
-
+@Entity
+@Table(name = "player", schema = "rpg")
+@NamedQuery(name = "count_total_player", query = "SELECT COUNT(id) FROM Player")
 public class Player {
+
+    @Id
+    @Column(nullable = false)
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
+    @Column(length = 12, nullable = false)
     private String name;
 
+    @Column(length = 30, nullable = false)
     private String title;
 
+    @Enumerated(EnumType.ORDINAL)
+    @Column(nullable = false)
     private Race race;
 
+    @Enumerated(EnumType.ORDINAL)
+    @Column(nullable = false)
     private Profession profession;
 
+    @Column(nullable = false)
     private Date birthday;
 
+    @Column(nullable = false)
     private Boolean banned;
 
+    @Column(nullable = false)
     private Integer level;
 
     public Player() {
